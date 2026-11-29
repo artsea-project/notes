@@ -27,12 +27,12 @@ flowchart LR
         PU4([Rejestracja konta])
         PU5([Dodawanie pracy])
         PU6([Edytowanie pracy])
-        PU7([Wypełnianie detali pracy])
+        PU7([Wypełnianie szczegółów pracy])
         PU8([Usuwanie pracy])
         PU9([Dodawanie kategorii prac])
-        PU10([Edytowanie kategorii prac])
+        PU10([Edytowanie i usuwanie kategorii prac])
         PU11([Dodawanie tagów])
-        PU12([Edytowanie tagów])
+        PU12([Edytowanie i usuwanie tagów])
         PU13([Dodawanie i edytowanie informacji o sobie])
         PU14([Personalizacja strony])
     end
@@ -47,6 +47,7 @@ flowchart LR
     Artysta --- PU12
     Artysta --- PU13
     Artysta --- PU14
+
 
     PU5 -.->|"&lt;&lt;include&gt;&gt;"| PU7
     PU6 -.->|"&lt;&lt;include&gt;&gt;"| PU7
@@ -218,9 +219,9 @@ flowchart LR
 | :------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Warunki wstępne**                    | Artysta jest zalogowany w panelu edycji portfolio. Co najmniej jedna kategoria istnieje w systemie.                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | **Podstawowy scenariusz interakcji**   | 1. Artysta przechodzi do sekcji "Kategorie".<br>2. System wyświetla listę kategorii.<br>3. Artysta najeżdza kursorem na kategorię, którą chce edytować i klika opcję "Edytuj".<br>4. System otwiera formularz edycji kategorii ze wszystkimi istniejącymi danymi.<br>5. Artysta zmienia potrzebne informacje (nazwę, opis).<br>6. Artysta klika "Zapisz zmiany".<br>7. System waliduje dane (sprawdza unikalność nazwy).<br>8. System aktualizuje kategorię.<br>9. System wyświetla komunikat potwierdzający i powraca do listy kategorii. |
-| **Wyjątki i scenariusze alternatywne** | **Błąd duplikatu nazwy:**<br>7a. Zmieniona nazwa kategorii już istnieje. System wyświetla komunikat błędu i umożliwia zmianę nazwy.<br><br>**Usuwanie kategorii:**<br>9a. Jeśli kategoria zawiera prace, artysta może wybrać opcję przeniesienia prac do innej kategorii przed usunięciem kategorii.                                                                                                                                                                                                                                       |
+| **Wyjątki i scenariusze alternatywne** | **Błąd duplikatu nazwy:**<br>7a. Zmieniona nazwa kategorii już istnieje. System wyświetla komunikat błędu i umożliwia zmianę nazwy.                                                                                                                                                                                                                                                                                                                                                                                  |
 | **Warunki końcowe**                    | Zmiany w kategorii są zapisywane. Wszystkie prace przypisane do kategorii mają zaktualizowane informacje.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| **Komentarze**                         | Nie powinno być możliwe usunięcie kategorii, jeśli zawiera prace, bez uprzedniego przeniesienia prac do innej kategorii.                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Komentarze**                         | Usuwanie kategorii opisuje [PU15 - Usuwanie kategorii prac](#pu15---usuwanie-kategorii-prac).                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 <br><br>
 
@@ -245,5 +246,29 @@ flowchart LR
 | **Wyjątki i scenariusze alternatywne** | **Anulowanie zmian:**<br>8a. Artysta klika "Anuluj" lub zamyka edytor bez zapisania. System pyta o potwierdzenie i powraca do poprzedniego układu bez zmian.<br><br>**Przywrócenie domyślnego układu:**<br>9a. Artysta może kliknąć "Resetuj do domyślnego" aby przywrócić podstawowy układ galerii.                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | **Warunki końcowe**                    | Nowe ustawienia są zapisane i widoczne dla wszystkich odbiorców na stronie portfolio artysty po odświeżeniu.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Komentarze**                         | Układ powinny być responsywny.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+
+<br><br>
+
+### PU15 - Usuwanie kategorii prac
+
+| **Nazwa**                              | Usuwanie kategorii prac |
+| :------------------------------------- | :---------------------- |
+| **Warunki wstępne**                    | Artysta jest zalogowany w panelu edycji portfolio. Co najmniej jedna kategoria istnieje w systemie. |
+| **Podstawowy scenariusz interakcji**   | 1. Podczas [PU10 - Edytowanie kategorii prac](#pu10---edytowanie-kategorii-prac) artysta wybiera opcję "Usuń kategorię" w formularzu edycji.<br>2. System prosi o potwierdzenie usunięcia.<br>3. Artysta potwierdza usunięcie.<br>4. System usuwa kategorię i wyświetla komunikat potwierdzający.<br>5. System powraca do listy kategorii. |
+| **Wyjątki i scenariusze alternatywne** | **Kategoria zawiera prace:**<br>3a. System wymaga przeniesienia przypisanych prac do innej kategorii przed usunięciem. Artysta wybiera kategorię docelową i potwierdza przeniesienie. System przenosi prace, usuwa kategorię i wyświetla komunikat potwierdzający.<br><br>**Anulowanie:**<br>2a. Artysta anuluje potwierdzenie. System nie usuwa kategorii i pozostawia formularz edycji otwarty. |
+| **Warunki końcowe**                    | Kategoria zostaje usunięta. Jeżeli były do niej przypisane prace, są przypisane do wybranej kategorii docelowej. |
+| **Komentarze**                         | Ten przypadek użycia rozszerza PU10 i korzysta z tego samego formularza edycji kategorii. |
+
+<br><br>
+
+### PU16 - Usuwanie tagów
+
+| **Nazwa**                              | Usuwanie tagów |
+| :------------------------------------- | :------------- |
+| **Warunki wstępne**                    | Artysta jest zalogowany w panelu edycji portfolio. Co najmniej jeden tag istnieje w systemie. |
+| **Podstawowy scenariusz interakcji**   | 1. Podczas [PU12 - Edytowanie tagów](#pu12---edytowanie-tagow) artysta wybiera opcję "Usuń tag" w formularzu edycji.<br>2. System prosi o potwierdzenie usunięcia.<br>3. Artysta potwierdza usunięcie.<br>4. System usuwa tag i jego przypisania do prac, a następnie wyświetla komunikat potwierdzający.<br>5. System powraca do listy tagów. |
+| **Wyjątki i scenariusze alternatywne** | **Anulowanie:**<br>2a. Artysta anuluje potwierdzenie. System nie usuwa tagu i pozostawia formularz edycji otwarty. |
+| **Warunki końcowe**                    | Tag zostaje usunięty i nie jest już przypisany do żadnej pracy. |
+| **Komentarze**                         | Ten przypadek użycia rozszerza PU12 i korzysta z tego samego formularza edycji tagu. |
 
 <br><br>

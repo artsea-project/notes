@@ -1,12 +1,32 @@
 flowchart LR
-    Odbiorca((Odbiorca))
+    Artysta((Artysta))
 
     subgraph ArtSea [Interfejs portfolio]
-        PU1([Przeglądanie galerii zdjęć])
-        PU2([Kontakt z artystą])
-        PU3([Wybór języka interfejsu])
+        PU4([Rejestracja konta])
+        PU5([Dodawanie pracy])
+        PU6([Edytowanie pracy])
+        PU7([Wypełnianie szczegółów pracy])
+        PU8([Usuwanie pracy])
+        PU9([Dodawanie kategorii prac])
+        PU10([Edytowanie i usuwanie kategorii prac])
+        PU11([Dodawanie tagów])
+        PU12([Edytowanie i usuwanie tagów])
+        PU13([Dodawanie i edytowanie informacji o sobie])
+        PU14([Personalizacja strony])
     end
 
-    Odbiorca --- PU1
-    Odbiorca --- PU2
-    Odbiorca --- PU3
+    Artysta --- PU4
+    Artysta --- PU5
+    Artysta --- PU6
+    Artysta --- PU8
+    Artysta --- PU9
+    Artysta --- PU10
+    Artysta --- PU11
+    Artysta --- PU12
+    Artysta --- PU13
+    Artysta --- PU14
+
+
+    PU5 -.->|"&lt;&lt;include&gt;&gt;"| PU7
+    PU6 -.->|"&lt;&lt;include&gt;&gt;"| PU7
+    PU9 -.->|"&lt;&lt;extend&gt;&gt;"| PU7
